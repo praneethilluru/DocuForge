@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DocuForge — Crafted for Every PDF</title>
+    <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Kalam:wght@300;400;700&family=Lato:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+    <style>
+        body.docuforge-landing {
+            margin: 0;
+            background-color: #f4f7fb;
+            color: #111418;
+            font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+        .df-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: #f4f7fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: inset(0 0 0 0);
+        }
+        .df-loader-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+        .df-loader-mask {
+            overflow: hidden;
+            margin: 0;
+            padding: 0.08em 0;
+        }
+        .df-loader-line {
+            display: block;
+            font-weight: 500;
+            font-size: clamp(20px, calc(34 * (100vw / 1536)), 38px);
+            letter-spacing: -0.01em;
+            color: #111418;
+            line-height: 1.15;
+        }
+        .df-loader-track {
+            width: min(320px, 68vw);
+            height: 3px;
+            border-radius: 999px;
+            background: rgba(17, 20, 24, 0.1);
+            overflow: hidden;
+        }
+        .df-loader-bar {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #ff5512 0%, #ff7a45 55%, #1430e0 100%);
+            transform-origin: left center;
+            transform: scaleX(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .df-loader { display: none; }
+        }
+    </style>
+  <script type="module" crossorigin src="/assets/main-DVZHAbIh.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/lucide-DhTTojam.js">
+  <link rel="stylesheet" crossorigin href="/assets/lucide-6M5swjSD.css">
+</head>
+
+<body class="docuforge-landing antialiased">
+    <!-- Full-screen Loader -->
+    <div id="page-loader" class="df-loader" aria-hidden="true">
+        <div class="df-loader-inner">
+            <p class="df-loader-mask">
+                <span id="loader-line" class="df-loader-line">Forging documents in your browser.</span>
+            </p>
+            <div class="df-loader-track">
+                <span id="loader-bar" class="df-loader-bar"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Glass Header -->
+    <header id="site-header" class="df-header">
+        <div id="header-left-pill" class="df-pill df-pill-left header-pill">
+            <a href="index.html" class="df-logo" aria-label="DocuForge home">
+                DocuForge<span class="df-logo-dot" aria-hidden="true"></span>
+            </a>
+
+            <nav class="df-nav" aria-label="Primary navigation">
+                <a href="#tools-header" data-scroll-tools>Tools</a>
+                <a href="#timeline-statement-section" data-scroll-section="timeline-statement-section">Pipeline</a>
+                <a href="#security-compliance-section" data-scroll-section="security-compliance-section">Privacy</a>
+                <a href="#faq-accordion" data-scroll-section="faq-accordion">FAQ</a>
+                <a href="./about.html">About</a>
+                <a href="./contact.html">Contact</a>
+            </nav>
+
+            <button id="header-more-btn" class="df-more-btn" type="button" aria-label="More navigation links" aria-expanded="false">
+                <svg viewBox="0 0 4 16" fill="currentColor" aria-hidden="true">
+                    <circle cx="2" cy="2" r="2" />
+                    <circle cx="2" cy="14" r="2" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="header-more-menu" class="df-more-menu" role="menu">
+            <a href="#tools-header" data-scroll-tools>All PDF Tools</a>
+            <a href="#timeline-statement-section" data-scroll-section="timeline-statement-section">Document Pipeline</a>
+            <a href="#features-section" data-scroll-section="features-section">Why DocuForge</a>
+            <a href="#security-compliance-section" data-scroll-section="security-compliance-section">Security &amp; Privacy</a>
+            <a href="./about.html">About Us</a>
+            <a href="./faq.html">Full FAQ</a>
+            <a href="./contact.html">Contact</a>
+        </div>
+
+        <div class="df-pill df-pill-right header-pill">
+            <a href="#security-compliance-section" class="df-link-plain" data-scroll-section="security-compliance-section">100% Private</a>
+            <a href="#tools-header" class="df-chip-btn" data-scroll-tools data-focus-search>Try for free</a>
+        </div>
+    </header>
+
+    <!-- Section 1: Hero with 3D Physics Keychain -->
+    <section id="hero-section" class="df-hero">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+        <div class="df-hero-content">
+            <h1 class="df-hero-headline">
+                <span class="df-headline-mask"><span class="hero-headline-inner">Crafted for<br>Every PDF</span></span>
+            </h1>
+
+            <div class="df-hero-aside">
+                <p class="hero-sub">DocuForge, the private PDF toolkit<br>built for your browser.</p>
+                <a href="#tools-header" class="hero-cta" data-scroll-tools data-focus-search>Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Logo Ticker -->
+    <section id="ticker-section" class="df-ticker-section hide-section">
+        <p class="df-ticker-caption">Teams from top studios, legal firms, and agencies build with DocuForge</p>
+        <div class="df-marquee">
+            <div id="ticker-track" class="df-marquee-track">
+                <div id="ticker-list-primary" class="df-marquee-list">
+                    <span class="df-wordmark wm-archivo">Lexora</span>
+                    <span class="df-wordmark wm-unbounded">VERDANT</span>
+                    <span class="df-wordmark wm-syncopate">NORTHGRID</span>
+                    <span class="df-wordmark wm-michroma">FOLIOSEC</span>
+                    <span class="df-wordmark wm-tight-light">CLARION</span>
+                    <span class="df-wordmark wm-tight-semi">Press&amp;Co</span>
+                    <span class="df-wordmark wm-unbounded">ARCHIVUM</span>
+                    <span class="df-wordmark wm-archivo-plain">Kinetik</span>
+                </div>
+                <div class="df-marquee-list" aria-hidden="true">
+                    <span class="df-wordmark wm-archivo">Lexora</span>
+                    <span class="df-wordmark wm-unbounded">VERDANT</span>
+                    <span class="df-wordmark wm-syncopate">NORTHGRID</span>
+                    <span class="df-wordmark wm-michroma">FOLIOSEC</span>
+                    <span class="df-wordmark wm-tight-light">CLARION</span>
+                    <span class="df-wordmark wm-tight-semi">Press&amp;Co</span>
+                    <span class="df-wordmark wm-unbounded">ARCHIVUM</span>
+                    <span class="df-wordmark wm-archivo-plain">Kinetik</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: PDF Pipeline Timeline -> Statement -->
+    <section id="timeline-statement-section" class="df-timeline-statement hide-section">
+        <div id="timeline-wrap" class="df-timeline-wrap">
+            <div class="df-timeline-box">
+                <div class="df-timeline-panel">
+                    <button id="timeline-pause-btn" class="df-pause-btn" type="button" aria-label="Pause pipeline preview">
+                        <svg class="df-pause-icon icon-pause" viewBox="0 0 11 12" aria-hidden="true">
+                            <rect x="0" y="0" width="3.5" height="12" rx="1" />
+                            <rect x="7.5" y="0" width="3.5" height="12" rx="1" />
+                        </svg>
+                        <svg class="df-pause-icon icon-play" viewBox="0 0 11 12" aria-hidden="true">
+                            <polygon points="1,0 11,6 1,12" />
+                        </svg>
+                    </button>
+
+                    <div class="df-ruler" aria-hidden="true">
+                        <span class="df-ruler-label">0s</span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-label">1s</span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-label">2s</span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-label">3s</span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-label">4s</span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-label">5s</span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-tick"></span>
+                        <span class="df-ruler-label">6s</span>
+                    </div>
+
+                    <span class="df-track-label df-label-1">D1</span>
+                    <div class="df-track-lane df-lane-1"></div>
+
+                    <span class="df-track-label df-label-2">D2</span>
+                    <div class="df-track-lane df-lane-2"></div>
+
+                    <!-- Five staggered PDF service clips -->
+                    <div class="tl-slot tl-slot-v1" style="left: 9.5%;">
+                        <div class="tl-block" data-pipeline-tool="merge" title="Merge PDF">
+                            <div class="df-tile"><canvas class="df-tile-canvas"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="tl-slot tl-slot-v2" style="left: 22.9%;">
+                        <div class="tl-block" data-pipeline-tool="compress" title="Compress PDF">
+                            <div class="df-tile"><canvas class="df-tile-canvas"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="tl-slot tl-slot-v1" style="left: 34.1%;">
+                        <div class="tl-block" data-pipeline-tool="ocr-pdf" title="OCR PDF">
+                            <div class="df-tile"><canvas class="df-tile-canvas"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="tl-slot tl-slot-v2" style="left: 50.6%;">
+                        <div class="tl-block" data-pipeline-tool="sign-pdf" title="Sign PDF">
+                            <div class="df-tile"><canvas class="df-tile-canvas"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="tl-slot tl-slot-v1" style="left: 66.2%;">
+                        <div class="tl-block" data-pipeline-tool="pdf-to-jpg" title="Convert PDF">
+                            <div class="df-tile"><canvas class="df-tile-canvas"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div id="timeline-playhead" class="df-playhead" aria-hidden="true">
+                        <span id="timeline-timecode" class="df-playhead-pill">00:02.40</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="statement-wrap" class="df-statement-wrap">
+            <h2 class="df-statement-heading">
+                DocuForge <span class="stmt-slot" aria-hidden="true"></span> is the first PDF <span class="stmt-slot" aria-hidden="true"></span> studio where teams can <span class="stmt-slot" aria-hidden="true"></span> merge, sign and <span class="stmt-slot" aria-hidden="true"></span> convert every page <span class="stmt-slot" aria-hidden="true"></span> right in browser.
+            </h2>
+        </div>
+
+        <div class="df-bottom-spacer"></div>
+    </section>
+
+    <!-- Full Interactive DocuForge PDF Tools Workspace -->
+    <div class="df-workspace-shell">
+        <div id="app" class="min-h-screen container mx-auto px-4 md:px-10 pt-8 md:pt-12 pb-16">
+
+            <div id="tools-header" class="text-center mb-12 pt-4">
+                <h2 class="text-4xl md:text-5xl font-medium tracking-tight text-[#111418] mb-3">
+                    Get Started with <span class="marker-slanted ml-1">PDF Tools</span>
+                </h2>
+                <p class="text-[#5b6472] text-base md:text-lg">100% client-side processing — click any tool to open the workspace</p>
+            </div>
+
+            <div id="grid-view">
+                <div class="mb-10 max-w-xl mx-auto">
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4">
+                            <i data-lucide="search" class="w-5 h-5 text-[#6b7280]"></i>
+                        </span>
+                        <input type="text" id="search-bar"
+                            class="w-full pl-12 pr-5 py-3.5 bg-[#eaeff6]/90 text-[#111418] placeholder-[#6b7280] border border-[#111418]/10 rounded-2xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1430e0]/25 focus:border-[#1430e0] focus:bg-white transition-all"
+                            placeholder="Search for a tool (e.g., 'split', 'merge', 'ocr'...)">
+                    </div>
+                </div>
+
+                <div id="tool-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                </div>
+            </div>
+
+            <div id="tool-interface"
+                class="hidden w-full max-w-4xl mx-auto p-6 md:p-10">
+                <button id="back-to-grid"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#eaeff6] hover:bg-[#dfe7f2] text-[#111418] mb-6 font-medium transition-colors cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-4 h-4 text-[#ff5512]"></i>
+                    <span>Back to Tools</span>
+                </button>
+                <div id="tool-content">
+                </div>
+            </div>
+
+            <div id="loader-modal"
+                class="hidden fixed inset-0 bg-[#111418]/35 backdrop-blur-sm flex items-center justify-center z-50">
+                <div class="bg-white p-8 rounded-2xl flex flex-col items-center gap-4 border border-[#111418]/10 shadow-2xl">
+                    <div class="solid-spinner"></div>
+                    <p id="loader-text" class="text-[#111418] text-lg font-medium">Processing...</p>
+                </div>
+            </div>
+
+            <div id="alert-modal"
+                class="hidden fixed inset-0 bg-[#111418]/35 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                <div class="bg-white max-w-sm w-full p-6 rounded-2xl border border-[#111418]/10 shadow-2xl text-center">
+                    <h3 id="alert-title" class="text-xl font-semibold text-[#111418] mb-2">Alert</h3>
+                    <p id="alert-message" class="text-[#5b6472] mb-6">This is an alert message.</p>
+                    <button id="alert-ok"
+                        class="btn bg-[#16191f] text-white font-medium py-2.5 px-7 rounded-xl hover:bg-[#2b3140]">OK</button>
+                </div>
+            </div>
+
+            <div id="preview-modal"
+                class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-40 p-4">
+                <div class="bg-white text-black rounded-lg shadow-xl w-full max-w-4xl h-[90vh] flex flex-col">
+                    <div class="p-4 border-b flex justify-between items-center">
+                        <h3 class="text-xl font-bold">Document Preview</h3>
+                        <div class="flex gap-4">
+                            <button id="preview-download-btn"
+                                class="btn bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-indigo-700">Download
+                                as PDF</button>
+                            <button id="preview-close-btn"
+                                class="btn bg-gray-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-gray-700">Close</button>
+                        </div>
+                    </div>
+                    <div id="preview-content" class="p-8 overflow-y-auto flex-grow">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider hide-section"></div>
+
+            <section id="features-section" class="py-20 hide-section">
+                <h2 class="text-3xl md:text-4xl font-medium tracking-tight text-center text-[#111418] mb-12">
+                    Why <span class="marker-slanted">DocuForge?</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="df-feature-card p-6">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#eef2f8] flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="user-plus" class="w-6 h-6 text-[#1430e0]"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-[#111418]">No Signup</h3>
+                        </div>
+                        <p class="text-[#5b6472] pl-15">Start instantly, no accounts or emails.</p>
+                    </div>
+                    <div class="df-feature-card p-6">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#eef2f8] flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="shield" class="w-6 h-6 text-[#1430e0]"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-[#111418]">No Uploads</h3>
+                        </div>
+                        <p class="text-[#5b6472] pl-15">100% client-side, your files never leave your device.</p>
+                    </div>
+                    <div class="df-feature-card p-6">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#eef2f8] flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="badge-dollar-sign" class="w-6 h-6 text-[#1430e0]"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-[#111418]">Forever Free</h3>
+                        </div>
+                        <p class="text-[#5b6472] pl-15">All tools, no trials, no paywalls.</p>
+                    </div>
+                    <div class="df-feature-card p-6">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#eef2f8] flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="infinity" class="w-6 h-6 text-[#1430e0]"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-[#111418]">No Limits</h3>
+                        </div>
+                        <p class="text-[#5b6472] pl-15">Use as much as you want, no hidden caps.</p>
+                    </div>
+                    <div class="df-feature-card p-6">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#eef2f8] flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="layers" class="w-6 h-6 text-[#1430e0]"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-[#111418]">Batch Processing</h3>
+                        </div>
+                        <p class="text-[#5b6472] pl-15">Handle unlimited PDFs in one go.</p>
+                    </div>
+                    <div class="df-feature-card p-6">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="w-11 h-11 rounded-xl bg-[#eef2f8] flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="zap" class="w-6 h-6 text-[#1430e0]"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-[#111418]">Lightning Fast</h3>
+                        </div>
+                        <p class="text-[#5b6472] pl-15">Process PDFs instantly, without waiting or delays.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider hide-section mb-20 mt-10"></div>
+
+            <!-- COMPLIANCE SECTION START -->
+            <section id="security-compliance-section" class="py-20 hide-section">
+                <div class="mb-8 text-center">
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-[#111418] leading-tight mb-6 text-balance">
+                        Your data never leaves your device
+                        <span class="inline-flex items-center gap-2">
+                            <i data-lucide="shield"
+                                class="w-8 h-8 md:w-10 md:h-10 text-[#1430e0] bg-[#e2e9fb] rounded-xl p-1.5"></i>
+                            We keep
+                        </span>
+                        <br class="hidden sm:block" />
+                        <span
+                            class="inline-block border border-[#1430e0]/25 bg-[#e8eeff] text-[#1430e0] px-5 py-1.5 rounded-full mx-2 text-2xl md:text-3xl lg:text-4xl font-semibold">
+                            your information safe
+                        </span>
+                        by following global security standards.
+                    </h2>
+                </div>
+                <div class="mb-16 text-center">
+                    <span class="inline-flex items-center gap-2 text-[#1430e0] text-lg font-medium transition-colors">
+                        All the processing happens locally on your device.
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-6">
+                    <div class="flex flex-col items-center text-center df-feature-card p-8">
+                        <div
+                            class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#1430e0] flex items-center justify-center mb-5 shadow-md">
+                            <img src="https://mkt-cf.pdffiller.com/mrk/350/images/_global/logos/security-badges/logo-gdpr.svg"
+                                alt="GDPR compliance" class="w-full h-full">
+                        </div>
+                        <h3 class="text-lg md:text-xl font-semibold text-[#111418] mb-2">GDPR compliance</h3>
+                        <p class="text-[#5b6472] text-sm md:text-base leading-relaxed max-w-xs">Protects the personal data
+                            and privacy of individuals within the European Union.</p>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center df-feature-card p-8">
+                        <div
+                            class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#1430e0] flex items-center justify-center mb-5 shadow-md">
+                            <img src="https://mkt-cf.pdffiller.com/mrk/350/images/_global/logos/security-badges/logo-ccpa.svg"
+                                alt="CCPA compliance" class="w-full h-full">
+                        </div>
+                        <h3 class="text-lg md:text-xl font-semibold text-[#111418] mb-2">CCPA compliance</h3>
+                        <p class="text-[#5b6472] text-sm md:text-base leading-relaxed max-w-xs">Gives California residents
+                            rights over how their personal information is collected, used, and shared.</p>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center df-feature-card p-8">
+                        <div
+                            class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#1430e0] flex items-center justify-center mb-5 shadow-md">
+                            <img src="https://mkt-cf.pdffiller.com/mrk/350/images/_global/logos/security-badges/logo-hipaa.svg"
+                                alt="HIPAA compliance" class="w-full h-full">
+                        </div>
+                        <h3 class="text-lg md:text-xl font-semibold text-[#111418] mb-2">HIPAA compliance</h3>
+                        <p class="text-[#5b6472] text-sm md:text-base leading-relaxed max-w-xs">Sets safeguards for handling
+                            sensitive health information in the United States healthcare system.</p>
+                    </div>
+                </div>
+            </section>
+            <!-- COMPLIANCE SECTION END -->
+
+            <div class="section-divider hide-section"></div>
+
+            <section id="faq-accordion" class="space-y-4 max-w-4xl mx-auto hide-section">
+                <h2 class="text-3xl md:text-4xl font-medium tracking-tight text-center text-[#111418] mb-12 mt-8">
+                    Frequently Asked <span class="marker-slanted">Questions</span>
+                </h2>
+                <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                        <span class="text-lg font-semibold text-[#111418]">Is DocuForge really free?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-6 h-6 text-[#5b6472] transition-transform"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="p-6 pt-0 text-[#5b6472]">
+                            Yes, absolutely. All tools on DocuForge are 100% free to use, with no file limits, no sign-ups,
+                            and no watermarks. We believe everyone deserves access to simple, powerful PDF tools without a paywall.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                        <span class="text-lg font-semibold text-[#111418]">Are my files secure? Where are they processed?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-6 h-6 text-[#5b6472] transition-transform"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="p-6 pt-0 text-[#5b6472]">
+                            Your files are as secure as possible because they never leave your computer. All processing
+                            happens directly in your web browser (client-side). We never upload your files to a server, so you
+                            maintain complete privacy and control over your documents.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                        <span class="text-lg font-semibold text-[#111418]">Does it work on Mac, Windows, and Mobile?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-6 h-6 text-[#5b6472] transition-transform"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="p-6 pt-0 text-[#5b6472]">
+                            Yes! Since DocuForge runs entirely in your browser, it works on any operating system with a
+                            modern web browser, including Windows, macOS, Linux, iOS, and Android.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                        <span class="text-lg font-semibold text-[#111418]">Is DocuForge GDPR compliant?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-6 h-6 text-[#5b6472] transition-transform"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="p-6 pt-0 text-[#5b6472]">
+                            Yes. DocuForge is fully GDPR compliant. Since all file processing happens locally in your browser
+                            and we never collect or transmit your files to any server, we have no access to your data.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                        <span class="text-lg font-semibold text-[#111418]">Do you store or track any of my files?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-6 h-6 text-[#5b6472] transition-transform"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="p-6 pt-0 text-[#5b6472]">
+                            No. We never store, track, or log your files. Everything you do on DocuForge happens in your
+                            browser memory and disappears once you close the page.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                        <span class="text-lg font-semibold text-[#111418]">What makes DocuForge different from other PDF tools?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-6 h-6 text-[#5b6472] transition-transform"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="p-6 pt-0 text-[#5b6472]">
+                            Most PDF tools upload your files to a server for processing. DocuForge never does that. We use
+                            secure, modern web technology to process your files directly in your browser.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider hide-section"></div>
+
+            <section id="testimonials-section" class="py-20 hide-section">
+                <h2 class="text-3xl md:text-4xl font-medium tracking-tight text-center text-[#111418] mb-12">
+                    What Our <span class="marker-slanted">Users</span> Say
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                    <div class="testimonial-card">
+                        <div class="flex items-center mb-4">
+                            <div>
+                                <p class="font-semibold text-[#111418]">Sarah L.</p>
+                                <div class="text-[#ff5512] flex items-center text-sm">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-[#5b6472]">"This is the tool I've been searching for! It's fast, free, and I love that
+                            my confidential documents never get uploaded to some random server. A lifesaver for my freelance
+                            work."</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="flex items-center mb-4">
+                            <div>
+                                <p class="font-semibold text-[#111418]">Mark Chen</p>
+                                <div class="text-[#ff5512] flex items-center text-sm">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-[#5b6472]">"Finally, a PDF editor that just works. No ads, no sign-ups, no nonsense.
+                            The merge tool is surprisingly powerful. I've already bookmarked it on all my devices."</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="flex items-center mb-4">
+                            <div>
+                                <p class="font-semibold text-[#111418]">Dr. Brickson</p>
+                                <div class="text-[#ff5512] flex items-center text-sm">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-[#5b6472]">"As a researcher, data privacy is paramount. DocuForge's client-side
+                            processing model is exactly what my institution recommends. It's robust, reliable, and secure."</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider hide-section"></div>
+
+            <section id="support-section" class="py-20 hide-section">
+                <div
+                    class="max-w-4xl mx-auto text-center bg-[#12151b] p-8 md:p-14 rounded-[32px] shadow-[0_32px_70px_rgba(40,60,110,0.2)]">
+                    <h2 class="text-3xl md:text-4xl font-medium tracking-tight text-white mb-4">
+                        Like My Work?
+                    </h2>
+                    <p class="text-gray-400 mb-8 max-w-2xl mx-auto">
+                        DocuForge is a passion project, built to provide a free, private, and powerful PDF toolkit for
+                        everyone. If you find it useful, consider supporting its development. Every coffee helps!
+                    </p>
+
+                    <a href="https://github.com/praneethilluru" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-3.5 rounded-xl bg-[#ff5512] hover:bg-[#ff6a2e] text-white font-medium transition-all duration-200 hover:scale-[1.03]">
+                        <i data-lucide="coffee" class="w-6 h-6"></i>
+                        <span>Buy Me a Coffee</span>
+                    </a>
+                </div>
+            </section>
+
+            <div id="signature-ghost" class="hidden"></div>
+        </div>
+
+        <footer class="mt-8 border-t border-[#111418]/10 bg-[#eaeff6]/60 py-12">
+            <div class="container mx-auto px-4 md:px-10">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
+                    <div class="mb-8 md:mb-0">
+                        <div class="flex items-center justify-center md:justify-start mb-4">
+                            <img src="./images/favicon.svg" alt="DocuForge PDF Logo" class="h-9 w-9 mr-3">
+                            <span class="text-xl font-semibold text-[#111418]">DocuForge</span>
+                        </div>
+                        <p class="text-[#5b6472] text-sm">&copy; 2026 DocuForge. All rights reserved.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-[#111418] mb-4">Company</h3>
+                        <ul class="space-y-2 text-[#5b6472]">
+                            <li><a href="./about.html" class="hover:text-[#1430e0]">About Us</a></li>
+                            <li><a href="./faq.html" class="hover:text-[#1430e0]">FAQ</a></li>
+                            <li><a href="./contact.html" class="hover:text-[#1430e0]">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-[#111418] mb-4">Legal</h3>
+                        <ul class="space-y-2 text-[#5b6472]">
+                            <li><a href="./terms.html" class="hover:text-[#1430e0]">Terms and Conditions</a></li>
+                            <li><a href="./privacy.html" class="hover:text-[#1430e0]">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-[#111418] mb-4">Follow Us</h3>
+                        <div class="flex justify-center md:justify-start space-x-4">
+                            <a href="https://github.com/praneethilluru" target="_blank" rel="noopener noreferrer"
+                                class="text-[#5b6472] hover:text-[#1430e0]" title="GitHub">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill-rule="evenodd"
+                                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/praneethilluru" target="_blank" rel="noopener noreferrer" class="text-[#5b6472] hover:text-[#1430e0]" title="Instagram">
+                                <i data-lucide="instagram"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/praneethreddyilluru/" target="_blank" rel="noopener noreferrer" class="text-[#5b6472] hover:text-[#1430e0]" title="LinkedIn">
+                                <i data-lucide="linkedin"></i>
+                            </a>
+                            <a href="https://x.com/DocuForge" target="_blank" rel="noopener noreferrer" class="text-[#5b6472] hover:text-[#1430e0]" title="X (Twitter)">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+</body>
+
+</html>
