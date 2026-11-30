@@ -1,0 +1,1714 @@
+@import "tailwindcss";
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #111827;
+    color: #d1d5db;
+}
+
+.tool-card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border: 1px solid #374151;
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+    border-color: #4f46e5;
+}
+
+.btn {
+    transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Custom file input */
+input[type="file"]::file-selector-button {
+    @apply bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg cursor-pointer hover:bg-indigo-700 transition-colors duration-200 mr-4;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4f46e5;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4338ca;
+    /* indigo-700 */
+}
+
+/* Style for drag-and-drop placeholder */
+.sortable-ghost {
+    opacity: 0.4;
+    border: 2px dashed #4f46e5;
+}
+
+#embed-pdf-container>div {
+    width: 100%;
+    height: 100%;
+}
+
+#tool-interface {
+    color: #39A0ED;
+}
+
+.page-thumbnail,
+#file-list>li {
+    cursor: grab;
+}
+
+.sortable-chosen {
+    cursor: grabbing;
+}
+
+.compare-viewer-wrapper.overlay-mode {
+    position: relative;
+    width: 100%;
+    height: 75vh;
+    overflow: auto;
+    border: 2px solid #374151;
+    border-radius: 0.5rem;
+    background-color: #1f2937;
+}
+
+/* This rule now ONLY applies to canvases in overlay mode */
+.compare-viewer-wrapper.overlay-mode canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.compare-viewer-wrapper.side-by-side-mode {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+}
+
+.pdf-panel {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+    height: 75vh;
+    border: 2px solid #374151;
+    border-radius: 0.5rem;
+    background-color: #1f2937;
+}
+
+/* This rule ensures canvases in side-by-side panels display at their natural rendered size. */
+.pdf-panel canvas {
+    display: block;
+    margin: 0 auto;
+}
+
+footer a {
+    transition: color 0.2s ease-in-out;
+}
+
+.marker {
+    position: relative;
+    display: inline-block;
+}
+
+.marker::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    /* height: 30px; */
+    background-color: orange;
+    /* Yellow marker color */
+    z-index: -1;
+    transform: skew(-20deg);
+}
+
+.pill {
+    background-color: #374151;
+    /* bg-gray-700 */
+    color: #d1d5db;
+    /* text-gray-300 */
+    padding: 8px 16px;
+    border-radius: 9999px;
+    /* rounded-full */
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cta-button {
+    background-color: #4f46e5;
+    /* indigo-600 */
+    color: white;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    /* rounded-lg */
+    transition: background-color 0.2s ease-in-out;
+}
+
+.cta-button:hover {
+    background-color: #4338ca;
+    /* indigo-700 */
+}
+
+.marker-text {
+    background-color: rgba(255, 255, 0, 0.5);
+    /* Yellow marker color */
+    padding: 0 5px;
+}
+
+.feature-card {
+    background-color: #1f2937;
+    /* bg-gray-800 */
+    padding: 24px;
+    border-radius: 8px;
+    /* rounded-lg */
+    text-align: center;
+}
+
+.nav-link {
+    @apply text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors;
+}
+
+.mobile-nav-link {
+    @apply text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium transition-colors;
+}
+
+.marker-slanted {
+    position: relative;
+    display: inline-block;
+}
+
+.marker-slanted::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background: linear-gradient(120deg, #6366f1, #8b5cf6);
+    z-index: -1;
+}
+
+.section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #4f46e5, transparent);
+    /* Fades from transparent to indigo and back */
+    margin: 2rem auto;
+    /* my-16 */
+    max-width: 42rem;
+    /* max-w-xl */
+    opacity: 0.5;
+}
+
+.btn-gradient {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    /* py-3 px-8 */
+    border-radius: 0.5rem;
+    /* rounded-lg */
+    background-image: linear-gradient(to bottom, #6366f1, #4f46e5);
+    /* from-indigo-500 to-indigo-600 */
+    color: #ffffff;
+    /* text-white */
+    font-weight: 600;
+    /* font-semibold */
+    transition-property: all;
+    transition-duration: 200ms;
+    transform: translateY(0);
+}
+
+.btn-gradient:hover {
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3), 0 4px 6px -4px rgba(79, 70, 229, 0.3);
+    /* hover:shadow-xl hover:shadow-indigo-500/30 */
+    transform: translateY(-0.25rem);
+    /* hover:-translate-y-1 */
+}
+
+.btn-gradient:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #111827, 0 0 0 4px #818cf8;
+    /* focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-indigo-400 */
+}
+
+.btn-gradient:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.solid-spinner {
+    width: 64px;
+    /* w-16 */
+    height: 64px;
+    /* h-16 */
+    border: 5px solid #374151;
+    /* border-gray-700 */
+    border-bottom-color: #4f46e5;
+    /* border-indigo-600 */
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+#signature-ghost {
+    position: absolute;
+    z-index: 100;
+    pointer-events: none;
+    /* Allows clicks to pass through to the canvas */
+    opacity: 0.6;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Highlight for selected signature in the saved list */
+.saved-signature.selected {
+    border-color: #4f46e5;
+    /* indigo-600 */
+    box-shadow: 0 0 10px rgba(79, 70, 229, 0.5);
+}
+
+/* Cursor change when hovering over a placed signature */
+#canvas-sign.movable {
+    cursor: move;
+}
+
+#canvas-sign.resize-ns {
+    cursor: ns-resize;
+}
+
+#canvas-sign.resize-ew {
+    cursor: ew-resize;
+}
+
+#canvas-sign.resize-nesw {
+    cursor: nesw-resize;
+}
+
+#canvas-sign.resize-nwse {
+    cursor: nwse-resize;
+}
+
+.faq-item.open .faq-question {
+    color: #818cf8;
+    /* indigo-400 */
+}
+
+.faq-item.open .faq-icon {
+    transform: rotate(180deg);
+}
+
+/* Testimonial Card Styles */
+.testimonial-card {
+    background-color: #1f2937;
+    /* bg-gray-800 */
+    padding: 24px;
+    border-radius: 0.75rem;
+    /* rounded-xl */
+    border: 1px solid #374151;
+    /* border-gray-700 */
+    display: flex;
+    flex-direction: column;
+}
+
+.pill {
+    background-color: #374151;
+    /* bg-gray-700 */
+    color: #d1d5db;
+    /* text-gray-300 */
+    padding: 8px 16px;
+    border-radius: 9999px;
+    /* rounded-full */
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.pill {
+    background-color: #374151;
+    /* bg-gray-700 */
+    color: #d1d5db;
+    /* text-gray-300 */
+    /* Smaller padding and font size by default for mobile */
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 9999px;
+    /* rounded-full */
+    font-weight: 500;
+}
+
+/* On small screens (640px) and up, revert to the larger size */
+@media (min-width: 640px) {
+    .pill {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}
+
+/* Ensure form-field-group contents don't overflow on small screens */
+.form-field-group .capitalize {
+    word-break: break-all;
+}
+
+@media (max-width: 1023px) {
+    #form-fields-container {
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .form-field-group {
+        display: inline-block;
+        width: 90%;
+        /* Adjust as needed */
+        margin-right: 1rem;
+    }
+}
+
+#page-merge-preview {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}
+
+.legal-content h2 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+    color: white;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.legal-content h3 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+    color: rgb(129 140 248);
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.legal-content p {
+    margin-bottom: 1rem;
+    line-height: 1.625;
+    color: rgb(156 163 175);
+}
+
+.legal-content ul {
+    list-style-type: disc;
+    list-style-position: inside;
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+    color: rgb(156 163 175);
+}
+
+.legal-content a {
+    color: rgb(129 140 248);
+    text-decoration: underline;
+}
+
+.legal-content a:hover {
+    color: rgb(165 180 252);
+}
+
+details>summary {
+    list-style: none;
+}
+
+details>summary::-webkit-details-marker {
+    display: none;
+}
+
+details>summary .icon {
+    transition: transform 0.2s ease-in-out;
+}
+
+details[open]>summary .icon {
+    transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   DocuForge Editorial Landing & Interactive 3D / Pipeline Styles
+   ========================================================================== */
+@font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/inter-tight@latest/latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/inter-tight@latest/latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/inter-tight@latest/latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Kaushan Script';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/kaushan-script@latest/latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Unbounded';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/unbounded@latest/latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Syncopate';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/syncopate@latest/latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Michroma';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/michroma@latest/latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Archivo Black';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/archivo-black@latest/latin-400-normal.woff2') format('woff2');
+}
+
+body.docuforge-landing {
+    --ink: #111418;
+    --bg: #f4f7fb;
+    --pill: rgba(234, 239, 246, 0.82);
+    --panel: #12151b;
+    --u: calc(100vw / 1536);
+
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Loader */
+.df-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: inset(0 0 0 0);
+}
+
+.df-loader-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.df-loader-mask {
+    overflow: hidden;
+    margin: 0;
+    padding: 0.08em 0;
+}
+
+.df-loader-line {
+    display: block;
+    font-weight: 500;
+    font-size: calc(34 * var(--u));
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    line-height: 1.15;
+}
+
+.df-loader-track {
+    width: min(320px, 68vw);
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(17, 20, 24, 0.1);
+    overflow: hidden;
+}
+
+.df-loader-bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff5512 0%, #ff7a45 55%, #1430e0 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+/* Fixed Header */
+.df-header {
+    position: fixed;
+    top: calc(24 * var(--u));
+    left: calc(90 * var(--u));
+    right: calc(90 * var(--u));
+    z-index: 30;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+}
+
+.df-pill {
+    pointer-events: auto;
+    height: calc(64 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background: var(--pill);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(17, 20, 24, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.df-pill-left {
+    width: calc(708 * var(--u));
+    padding: 0 calc(60 * var(--u)) 0 calc(22 * var(--u));
+    overflow: hidden;
+    transition: width 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+    position: relative;
+}
+
+.df-pill-left.is-compact {
+    width: calc(250 * var(--u));
+}
+
+.df-logo {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: 'Unbounded', 'Inter Tight', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: calc(22 * var(--u));
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.df-logo-dot {
+    width: calc(5 * var(--u));
+    height: calc(5 * var(--u));
+    border-radius: 50%;
+    background: #ff5512;
+    margin-left: calc(3 * var(--u));
+    display: inline-block;
+}
+
+.df-nav {
+    display: flex;
+    align-items: center;
+    gap: calc(25 * var(--u));
+    margin-left: calc(44 * var(--u));
+    font-size: calc(18 * var(--u));
+    color: #1e2128;
+    transition: opacity 0.35s ease;
+    white-space: nowrap;
+}
+
+.df-nav a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.df-nav a:hover {
+    opacity: 0.55;
+}
+
+.df-pill-left.is-compact .df-nav {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.df-more-btn {
+    position: absolute;
+    right: calc(18 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(30 * var(--u));
+    height: calc(30 * var(--u));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--ink);
+    flex-shrink: 0;
+    border-radius: calc(8 * var(--u));
+    transition: background-color 0.2s ease;
+}
+
+.df-more-btn:hover {
+    background: rgba(17, 20, 24, 0.06);
+}
+
+.df-more-btn svg {
+    width: calc(4 * var(--u));
+    height: calc(16 * var(--u));
+}
+
+.df-more-menu {
+    position: fixed;
+    top: calc(96 * var(--u));
+    left: calc(90 * var(--u));
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    background: rgba(234, 239, 246, 0.94);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: calc(14 * var(--u));
+    padding: calc(10 * var(--u));
+    min-width: calc(210 * var(--u));
+    box-shadow: 0 18px 40px rgba(17, 20, 24, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--u));
+    z-index: 31;
+}
+
+.df-more-menu.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.df-more-menu a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: calc(15 * var(--u));
+    font-weight: 500;
+    padding: calc(8 * var(--u)) calc(12 * var(--u));
+    border-radius: calc(8 * var(--u));
+    transition: background-color 0.15s ease;
+}
+
+.df-more-menu a:hover {
+    background: rgba(17, 20, 24, 0.07);
+}
+
+.df-pill-right {
+    height: calc(60 * var(--u));
+    margin-top: calc(2 * var(--u));
+    padding: 0 calc(13 * var(--u)) 0 calc(22 * var(--u));
+    gap: calc(18 * var(--u));
+    font-size: calc(18 * var(--u));
+    color: var(--ink);
+}
+
+.df-pill-right .df-link-plain {
+    color: var(--ink);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+}
+
+.df-pill-right .df-link-plain:hover {
+    opacity: 0.55;
+}
+
+.df-chip-btn {
+    background: #16191f;
+    color: #fafafa;
+    border-radius: calc(9 * var(--u));
+    padding: calc(8 * var(--u)) calc(16 * var(--u));
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.df-chip-btn:hover {
+    background: #2b3140;
+}
+
+/* Hero Section */
+.df-hero {
+    --u: min(calc(100vw / 1536), calc(100vh / 864));
+    position: relative;
+    height: 100vh;
+    min-height: 560px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #dbe3ee 0%, #eef2f8 62%, #f4f7fb 100%);
+    color: var(--ink);
+}
+
+#hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.df-hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: calc(40 * var(--u));
+    padding: 0 calc(90 * var(--u)) calc(64 * var(--u));
+    pointer-events: none;
+}
+
+.df-hero-headline {
+    font-weight: 500;
+    font-size: calc(128 * var(--u));
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    color: var(--ink);
+    text-align: left;
+    margin: 0;
+}
+
+.df-headline-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+
+.hero-headline-inner {
+    display: inline-block;
+}
+
+.df-hero-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: calc(10 * var(--u));
+    text-align: left;
+}
+
+.hero-sub {
+    font-size: calc(23.5 * var(--u));
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 0;
+}
+
+.hero-cta {
+    pointer-events: auto;
+    margin-top: calc(28 * var(--u));
+    height: calc(48 * var(--u));
+    padding: 0 calc(29 * var(--u));
+    border-radius: calc(13 * var(--u));
+    background: #16191f;
+    color: #ffffff;
+    font-size: calc(16 * var(--u));
+    letter-spacing: 0.02em;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.2s ease;
+}
+
+.hero-cta:hover {
+    transform: scale(1.05);
+    background: #2b3140;
+}
+
+/* Logo Ticker */
+.df-ticker-section {
+    padding: calc(72 * var(--u)) 0 calc(40 * var(--u));
+    background: var(--bg);
+}
+
+.df-ticker-caption {
+    text-align: center;
+    font-size: calc(20.66 * var(--u));
+    letter-spacing: 0.033em;
+    color: rgba(15, 20, 30, 0.38);
+    margin: 0;
+}
+
+.df-marquee {
+    margin-top: calc(52 * var(--u));
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.df-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.df-marquee-list {
+    display: flex;
+    align-items: center;
+    gap: calc(96 * var(--u));
+    padding-right: calc(96 * var(--u));
+    color: #0c0e12;
+    font-size: calc(30 * var(--u));
+    line-height: 1;
+}
+
+.df-wordmark {
+    height: calc(48 * var(--u));
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.wm-archivo { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; letter-spacing: -0.01em; }
+.wm-unbounded { font-family: 'Unbounded', sans-serif; font-weight: 700; letter-spacing: 0.02em; }
+.wm-syncopate { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: calc(26 * var(--u)); letter-spacing: 0.04em; }
+.wm-michroma { font-family: 'Michroma', sans-serif; font-size: calc(25 * var(--u)); letter-spacing: 0.06em; }
+.wm-tight-light { font-family: 'Inter Tight', sans-serif; font-weight: 300; font-size: calc(28 * var(--u)); letter-spacing: 0.42em; }
+.wm-tight-semi { font-family: 'Inter Tight', sans-serif; font-weight: 600; letter-spacing: -0.03em; }
+.wm-archivo-plain { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; }
+
+/* Timeline + Statement Section */
+.df-timeline-statement {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.df-timeline-wrap {
+    position: relative;
+    z-index: 1;
+    padding: calc(150 * var(--u)) calc(68 * var(--u)) calc(60 * var(--u));
+    display: flex;
+    justify-content: center;
+}
+
+.df-timeline-box {
+    position: relative;
+    width: 100%;
+    max-width: calc(1400 * var(--u));
+    aspect-ratio: 1372 / 500;
+}
+
+.df-timeline-panel {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(44 * var(--u));
+    background: var(--panel);
+    box-shadow:
+        0 calc(40 * var(--u)) calc(70 * var(--u)) rgba(40, 60, 110, 0.22),
+        0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(20, 30, 60, 0.18);
+}
+
+.df-pause-btn {
+    position: absolute;
+    left: 1.7%;
+    top: 4.4%;
+    width: calc(40 * var(--u));
+    height: calc(40 * var(--u));
+    border-radius: calc(11 * var(--u));
+    background: #2a2f39;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+    z-index: 3;
+}
+
+.df-pause-btn:hover {
+    background: #363c48;
+}
+
+.df-pause-icon {
+    width: calc(11 * var(--u));
+    height: calc(12 * var(--u));
+    fill: #ffffff;
+}
+
+.df-pause-btn .icon-play { display: none; }
+.df-pause-btn.is-paused .icon-pause { display: none; }
+.df-pause-btn.is-paused .icon-play { display: block; }
+
+.df-ruler {
+    position: absolute;
+    left: 8%;
+    right: 2.4%;
+    top: 5.2%;
+    height: calc(28 * var(--u));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+}
+
+.df-ruler-label {
+    font-size: calc(13 * var(--u));
+    font-weight: 600;
+    color: #e9edf3;
+    line-height: 1;
+}
+
+.df-ruler-tick {
+    width: 1px;
+    height: calc(10 * var(--u));
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.df-track-lane {
+    position: absolute;
+    left: 8%;
+    right: 2.4%;
+    height: 33%;
+    border-radius: calc(14 * var(--u));
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.df-lane-1 { top: 16%; }
+.df-lane-2 { top: 56%; }
+
+.df-track-label {
+    position: absolute;
+    left: 2.9%;
+    transform: translateY(-50%);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: calc(13 * var(--u));
+    font-weight: 600;
+    color: #8d97a8;
+    letter-spacing: 0.04em;
+}
+
+.df-label-1 { top: 32.5%; }
+.df-label-2 { top: 72.5%; }
+
+.tl-slot {
+    position: absolute;
+    height: 28%;
+    aspect-ratio: 1 / 1;
+}
+
+.tl-slot-v1 { top: 18.5%; }
+.tl-slot-v2 { top: 58.5%; }
+
+.tl-block {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    will-change: transform;
+    cursor: pointer;
+}
+
+.df-tile {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    clip-path: url(#df-squircle-clip);
+    overflow: hidden;
+    background: #1430e0;
+}
+
+.df-tile-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.df-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22.4%;
+    box-shadow: inset 0 0 calc(20 * var(--u)) rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+}
+
+.df-playhead {
+    position: absolute;
+    top: 12.5%;
+    bottom: 4.5%;
+    left: 8%;
+    width: calc(2 * var(--u));
+    background: #ff5512;
+    z-index: 5;
+    pointer-events: none;
+    transform: translateX(-50%);
+}
+
+.df-playhead-pill {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    background: #ff5512;
+    color: #ffffff;
+    font-size: calc(11.5 * var(--u));
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: calc(5 * var(--u)) calc(7 * var(--u));
+    border-radius: calc(6 * var(--u));
+    white-space: nowrap;
+    line-height: 1;
+}
+
+/* Statement */
+.df-statement-wrap {
+    padding: calc(120 * var(--u)) calc(90 * var(--u)) calc(170 * var(--u));
+    position: relative;
+    z-index: 2;
+}
+
+.df-statement-heading {
+    font-weight: 500;
+    font-size: calc(57.2 * var(--u));
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    text-align: center;
+    max-width: 31.5ch;
+    margin: 0 auto;
+    color: var(--ink);
+}
+
+.stmt-slot {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin: 0.1em 0.2em -0.15em 0.2em;
+    vertical-align: baseline;
+}
+
+.df-bottom-spacer {
+    height: calc(160 * var(--u));
+}
+
+/* DocuForge PDF Tools Workspace — unified light editorial theme */
+.df-workspace-shell {
+    background-color: var(--bg);
+    color: var(--ink);
+    position: relative;
+    z-index: 3;
+}
+
+body.docuforge-landing .marker-slanted::before {
+    height: 10px;
+    bottom: 2px;
+    border-radius: 4px;
+    background: linear-gradient(120deg, rgba(20, 48, 224, 0.16), rgba(255, 85, 18, 0.22));
+}
+
+body.docuforge-landing .section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(17, 20, 24, 0.14), transparent);
+    opacity: 1;
+}
+
+body.docuforge-landing #tools-header {
+    scroll-margin-top: calc(104 * var(--u));
+}
+
+@media (max-width: 820px) {
+    body.docuforge-landing #tools-header {
+        scroll-margin-top: 70px;
+    }
+}
+
+body.docuforge-landing #tool-grid .category-group h2 {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    border-bottom: 1px solid rgba(17, 20, 24, 0.08);
+    padding-bottom: 0.65rem;
+}
+
+body.docuforge-landing #tool-grid .tool-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(17, 20, 24, 0.07);
+    border-radius: 18px;
+    padding: 1.35rem 1rem;
+    box-shadow: 0 8px 24px rgba(40, 60, 110, 0.05);
+    transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+body.docuforge-landing #tool-grid .tool-card:hover {
+    transform: translateY(-4px);
+    background: #ffffff;
+    border-color: rgba(20, 48, 224, 0.28);
+    box-shadow: 0 18px 36px rgba(40, 60, 110, 0.11);
+}
+
+body.docuforge-landing #tool-grid .tool-card:active {
+    transform: translateY(-1px) scale(0.97);
+}
+
+body.docuforge-landing .hero-cta:active,
+body.docuforge-landing .df-chip-btn:active,
+body.docuforge-landing #back-to-grid:active {
+    transform: scale(0.96);
+}
+
+body.docuforge-landing #tool-grid .tool-card svg {
+    color: #1430e0;
+    background: #eef2f8;
+    padding: 9px;
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+body.docuforge-landing #tool-grid .tool-card:hover svg {
+    color: #ff5512;
+    background: #fff2ec;
+    transform: scale(1.06);
+}
+
+body.docuforge-landing #tool-grid .tool-card h3 {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+body.docuforge-landing #tool-grid .tool-card p {
+    color: #5b6472;
+}
+
+body.docuforge-landing #tool-interface {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: var(--ink);
+    border: 1px solid rgba(17, 20, 24, 0.08);
+    border-radius: 28px;
+    margin-top: calc(96 * var(--u));
+    box-shadow: 0 30px 70px rgba(40, 60, 110, 0.12), 0 4px 14px rgba(20, 30, 60, 0.06);
+}
+
+@media (max-width: 820px) {
+    body.docuforge-landing #tool-interface {
+        margin-top: 72px;
+        border-radius: 22px;
+    }
+}
+
+/* Light editorial remapping for all 50+ inner PDF tool templates */
+body.docuforge-landing #tool-interface .bg-gray-900,
+body.docuforge-landing #tool-interface .bg-slate-900 {
+    background-color: #f4f7fb;
+}
+
+body.docuforge-landing #tool-interface .bg-gray-900.bg-opacity-75 {
+    background-color: rgba(17, 20, 24, 0.78);
+    color: #ffffff;
+}
+
+body.docuforge-landing #tool-interface .bg-gray-800,
+body.docuforge-landing #tool-interface .bg-slate-800 {
+    background-color: #ffffff;
+}
+
+body.docuforge-landing #tool-interface .bg-gray-700,
+body.docuforge-landing #tool-interface .bg-slate-700 {
+    background-color: #eaeff6;
+}
+
+body.docuforge-landing #tool-interface .bg-gray-600 {
+    background-color: #dde5f0;
+}
+
+body.docuforge-landing #tool-interface .hover\:bg-gray-700:hover {
+    background-color: #e4ebf5;
+}
+
+body.docuforge-landing #tool-interface .hover\:bg-gray-600:hover {
+    background-color: #d7e0ee;
+}
+
+body.docuforge-landing #tool-interface .border-gray-700,
+body.docuforge-landing #tool-interface .border-gray-600,
+body.docuforge-landing #tool-interface .border-slate-700 {
+    border-color: rgba(17, 20, 24, 0.12);
+}
+
+body.docuforge-landing #tool-interface #drop-zone {
+    background-color: #f4f7fb;
+    border-color: rgba(20, 48, 224, 0.28);
+}
+
+body.docuforge-landing #tool-interface #drop-zone:hover {
+    background-color: #eaeff6;
+    border-color: #1430e0;
+}
+
+body.docuforge-landing #tool-interface #drop-zone svg {
+    color: #1430e0;
+}
+
+body.docuforge-landing #tool-interface .text-white,
+body.docuforge-landing #tool-interface .text-gray-100,
+body.docuforge-landing #tool-interface .text-gray-200 {
+    color: var(--ink);
+}
+
+body.docuforge-landing #tool-interface .text-gray-300,
+body.docuforge-landing #tool-interface .text-gray-400 {
+    color: #4b5563;
+}
+
+body.docuforge-landing #tool-interface .text-gray-500 {
+    color: #6b7280;
+}
+
+body.docuforge-landing #tool-interface .text-indigo-400,
+body.docuforge-landing #tool-interface .text-indigo-300 {
+    color: #1430e0;
+}
+
+body.docuforge-landing #tool-interface .bg-indigo-600 {
+    background-color: #16191f;
+    color: #ffffff;
+}
+
+body.docuforge-landing #tool-interface .hover\:bg-indigo-700:hover {
+    background-color: #2b3140;
+}
+
+body.docuforge-landing #tool-interface .bg-indigo-900 {
+    background-color: #e8eeff;
+    color: #1430e0;
+}
+
+body.docuforge-landing #tool-interface .border-indigo-500,
+body.docuforge-landing #tool-interface .border-indigo-400,
+body.docuforge-landing #tool-interface .focus\:border-indigo-500:focus {
+    border-color: #1430e0;
+}
+
+body.docuforge-landing #tool-interface .focus\:ring-indigo-500:focus {
+    --tw-ring-color: rgba(20, 48, 224, 0.25);
+}
+
+/* Keep crisp white text on solid colored action buttons & dark overlay badges */
+body.docuforge-landing #tool-interface .btn-gradient,
+body.docuforge-landing #tool-interface button[class*="bg-indigo-600"],
+body.docuforge-landing #tool-interface button[class*="bg-red-"],
+body.docuforge-landing #tool-interface button[class*="bg-blue-"],
+body.docuforge-landing #tool-interface button[class*="bg-green-"],
+body.docuforge-landing #tool-interface button[class*="bg-emerald-"],
+body.docuforge-landing #tool-interface button[class*="bg-yellow-"],
+body.docuforge-landing #tool-interface button[class*="bg-purple-"],
+body.docuforge-landing #tool-interface .delete-page-btn,
+body.docuforge-landing #tool-interface .bg-gray-900.bg-opacity-75 {
+    color: #ffffff;
+}
+
+body.docuforge-landing #tool-interface .btn-gradient {
+    background-image: none;
+    background-color: #16191f;
+    border-radius: 13px;
+    padding: 0.85rem 1.75rem;
+    font-weight: 500;
+    transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.docuforge-landing #tool-interface .btn-gradient:hover:not(:disabled) {
+    background-color: #2b3140;
+    box-shadow: 0 12px 28px rgba(17, 20, 24, 0.16);
+    transform: translateY(-2px);
+}
+
+body.docuforge-landing #tool-interface input[type="text"],
+body.docuforge-landing #tool-interface input[type="number"],
+body.docuforge-landing #tool-interface input[type="password"],
+body.docuforge-landing #tool-interface input[type="email"],
+body.docuforge-landing #tool-interface select,
+body.docuforge-landing #tool-interface textarea {
+    background-color: #ffffff;
+    color: var(--ink);
+    border-color: rgba(17, 20, 24, 0.15);
+}
+
+body.docuforge-landing #tool-interface input::placeholder,
+body.docuforge-landing #tool-interface textarea::placeholder {
+    color: #9ca3af;
+}
+
+body.docuforge-landing #tool-interface input[type="file"]::file-selector-button {
+    background-color: #16191f;
+    color: #ffffff;
+    border-radius: 10px;
+}
+
+body.docuforge-landing #tool-interface input[type="file"]::file-selector-button:hover {
+    background-color: #2b3140;
+}
+
+body.docuforge-landing #tool-interface .pdf-panel,
+body.docuforge-landing #tool-interface .compare-viewer-wrapper.overlay-mode {
+    background-color: #eef2f8;
+    border-color: rgba(17, 20, 24, 0.12);
+}
+
+body.docuforge-landing .solid-spinner {
+    border-color: #e2e8f0;
+    border-bottom-color: #1430e0;
+}
+
+/* Subpages (About, FAQ, Contact, Privacy, Terms) light editorial styling */
+body.docuforge-landing .df-subpage-hero {
+    background: linear-gradient(180deg, #dbe3ee 0%, #eef2f8 68%, #f4f7fb 100%);
+    padding-top: calc(136 * var(--u));
+    padding-bottom: calc(56 * var(--u));
+}
+
+@media (max-width: 820px) {
+    body.docuforge-landing .df-subpage-hero {
+        padding-top: 96px;
+        padding-bottom: 36px;
+    }
+}
+
+body.docuforge-landing .df-legal-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(17, 20, 24, 0.08);
+    border-radius: 26px;
+    box-shadow: 0 24px 60px rgba(40, 60, 110, 0.08);
+}
+
+body.docuforge-landing .legal-content h2 {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+body.docuforge-landing .legal-content h3 {
+    color: #1430e0;
+}
+
+body.docuforge-landing .legal-content p,
+body.docuforge-landing .legal-content ul {
+    color: #4b5563;
+}
+
+body.docuforge-landing .legal-content a {
+    color: #1430e0;
+}
+
+body.docuforge-landing .legal-content a:hover {
+    color: #ff5512;
+}
+
+body.docuforge-landing details.df-faq-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(17, 20, 24, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(40, 60, 110, 0.05);
+}
+
+body.docuforge-landing .df-feature-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(17, 20, 24, 0.07);
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(40, 60, 110, 0.05);
+}
+
+body.docuforge-landing .faq-item {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(17, 20, 24, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(40, 60, 110, 0.04);
+}
+
+body.docuforge-landing .faq-item.open .faq-question {
+    color: #1430e0;
+}
+
+body.docuforge-landing .testimonial-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(17, 20, 24, 0.07);
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(40, 60, 110, 0.05);
+}
+
+/* Mobile Layout <= 820px */
+@media (max-width: 820px) {
+    body.docuforge-landing {
+        --u: calc(100vw / 390);
+    }
+
+    .df-loader-line {
+        font-size: 22px;
+    }
+
+    .df-header {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+    }
+
+    .df-pill {
+        height: 46px;
+        border-radius: 12px;
+    }
+
+    .df-pill-left,
+    .df-pill-left.is-compact {
+        width: 152px;
+        padding: 0 32px 0 12px;
+    }
+
+    .df-logo {
+        font-size: 14.5px;
+    }
+
+    .df-logo-dot {
+        width: 4px;
+        height: 4px;
+        margin-left: 2px;
+    }
+
+    .df-nav {
+        display: none;
+    }
+
+    .df-more-btn {
+        right: 8px;
+        width: 22px;
+        height: 22px;
+    }
+
+    .df-more-btn svg {
+        width: 3px;
+        height: 12px;
+    }
+
+    .df-more-menu {
+        top: 66px;
+        left: 12px;
+        min-width: 180px;
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .df-more-menu a {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    .df-pill-right {
+        height: 46px;
+        margin-top: 0;
+        padding: 0 6px 0 12px;
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .df-chip-btn {
+        border-radius: 8px;
+        padding: 7px 12px;
+    }
+
+    .df-hero {
+        height: 100svh;
+    }
+
+    .df-hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        gap: 0;
+        padding: 0 20px 26svh;
+    }
+
+    .df-hero-headline {
+        font-size: 14.2vw;
+        line-height: 0.96;
+    }
+
+    .df-hero-aside {
+        padding-bottom: 0;
+    }
+
+    .hero-sub {
+        font-size: 16px;
+        margin-top: 16px;
+    }
+
+    .hero-cta {
+        margin-top: 22px;
+        height: 44px;
+        font-size: 15px;
+        padding: 0 24px;
+        border-radius: 12px;
+    }
+
+    .df-ticker-section {
+        padding: 44px 0 16px;
+    }
+
+    .df-ticker-caption {
+        font-size: 14px;
+        padding: 0 24px;
+    }
+
+    .df-marquee {
+        margin-top: 28px;
+    }
+
+    .df-marquee-list {
+        gap: 48px;
+        padding-right: 48px;
+        font-size: 22px;
+    }
+
+    .df-wordmark {
+        height: 32px;
+    }
+
+    .wm-syncopate,
+    .wm-michroma,
+    .wm-tight-light {
+        font-size: 19px;
+    }
+
+    .df-timeline-wrap {
+        padding: 72px 12px 20px;
+    }
+
+    .df-timeline-box {
+        aspect-ratio: 1372 / 640;
+    }
+
+    .df-timeline-panel {
+        border-radius: 16px;
+    }
+
+    .df-pause-btn {
+        width: 17px;
+        height: 17px;
+        border-radius: 5px;
+        left: 1.6%;
+        top: 3.4%;
+    }
+
+    .df-pause-icon {
+        width: 5px;
+        height: 6px;
+    }
+
+    .df-ruler {
+        height: 14px;
+        top: 4.6%;
+    }
+
+    .df-ruler-label {
+        font-size: 8px;
+    }
+
+    .df-ruler-tick {
+        height: 5px;
+    }
+
+    .df-ruler-tick:nth-of-type(even) {
+        display: none;
+    }
+
+    .df-track-lane {
+        border-radius: 7px;
+    }
+
+    .df-track-label {
+        font-size: 8px;
+        left: 2.4%;
+    }
+
+    .df-playhead-pill {
+        font-size: 7.5px;
+        padding: 3px 4px;
+        border-radius: 4px;
+    }
+
+    .df-statement-wrap {
+        padding: 56px 18px 90px;
+    }
+
+    .df-statement-heading {
+        font-size: 8.6vw;
+        line-height: 1.12;
+        max-width: 100%;
+    }
+
+    .stmt-slot {
+        width: 1.15em;
+        height: 1.15em;
+        margin: -0.05em 0.2em -0.2em 0.2em;
+    }
+
+    .df-bottom-spacer {
+        height: 56px;
+    }
+
+    .df-workspace-shell {
+        border-top-left-radius: 24px;
+        border-top-right-radius: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .df-loader { display: none; }
+    .df-pill-left,
+    .df-nav,
+    .hero-cta {
+        transition: none;
+    }
+}
