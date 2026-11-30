@@ -113,9 +113,13 @@ DocuForge provides **45+ built-in PDF utilities** organized across five speciali
 4. **Open your browser and visit:**
    ```bash
     http://localhost:5173
-   
+
+---
+
 ### Contributing
 Contributions, bug reports, and feature requests are welcome! Feel free to open an Issue or submit a Pull Request.
+
+---
 
 ### License
 This project is licensed under the MIT License — see the LICENSE file for details.
