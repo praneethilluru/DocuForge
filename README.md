@@ -101,3 +101,21 @@ DocuForge provides **45+ built-in PDF utilities** organized across five speciali
    ```bash
    git clone [https://github.com/praneethilluru/DocuForge.git](https://github.com/praneethilluru/DocuForge.git)
    cd DocuForge
+   
+2. **Install dependencies:**
+   ```bash
+   npm install
+   
+3. **Start the development server:**
+   ```bash
+   npm run dev
+
+4. **Open your browser and visit:**
+   ```bash
+    http://localhost:5173
+   
+### Contributing
+Contributions, bug reports, and feature requests are welcome! Feel free to open an Issue or submit a Pull Request.
+
+### License
+This project is licensed under the MIT License — see the LICENSE file for details.
